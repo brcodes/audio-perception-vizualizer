@@ -2,6 +2,7 @@
     "name": "audio-perception-visualizer",
     "private": true,
     "version": "1.0.0",
+    "license": "GPL-3.0-only",
     "scripts": {
         "test:smoke": "playwright test --config=playwright.config.js",
         "test:smoke:headed": "playwright test --config=playwright.config.js --headed"

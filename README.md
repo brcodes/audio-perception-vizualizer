@@ -8,6 +8,7 @@
 ![Web Audio API](https://img.shields.io/badge/Web_Audio_API-stereo_FFT-4B2EFF)
 ![Canvas 2D](https://img.shields.io/badge/Canvas-2D-E34F26?logo=html5&logoColor=white)
 ![Tested with Playwright](https://img.shields.io/badge/tested_with-Playwright-2EAD33)
+[![MIT license](https://img.shields.io/badge/license-MIT-18bc9c)](LICENSE)
 
 ### [Try it live →](https://brcodes.github.io/audio-perception-vizualizer/)
 
@@ -62,4 +63,4 @@ npm run test:smoke
 
 ---
 
-Copyright © B. Rogers 2026
+Copyright © B. Rogers 2026. Released under the [MIT license](LICENSE).

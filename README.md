@@ -1,24 +1,65 @@
-## Audio Perception Visualizer
+<div align="center">
 
-Audio visualizer whose properties aim to serve as an analogy to the scientific principles of human audio perception. 'See' your sound for engineering purposes, or pleasure.
+# Audio Perception Visualizer
 
-## Default Mode
+**See a mix the way you hear it: where each sound sits, how high it is, and how loud.**
 
-- Log-frequency (constant-Q) band spacing across the 20 Hz to 20 kHz audible range preserves proportional octave resolution.
-- Geometric-mean band centers and logarithmic interpolation map frequency perception more closely than linear-Hz spacing.
-- FFT window integration plus configurable IIR smoothing model temporal persistence in short-time spectral analysis.
-- Stereo lateralization is estimated from interaural level difference using normalized channel-energy contrast: pan = (R - L) / (R + L + epsilon).
-- A center deadband suppresses micro-jitter near equal-channel energy to stabilize front-center localization.
-- Pan-lock interpolation provides temporal hysteresis, reflecting perceived source continuity over frame-to-frame fluctuation.
-- Band-energy to vertical excursion uses calibrated nonlinear scaling so typical program material remains readable while transient peaks retain headroom.
-- Dynamic-range mapping is anchored to analyser dB limits, preserving low-level visibility without flattening high-level transients.
-- Edge masking past the pan boundary applies graded opacity falloff to model reduced perceptual salience outside the intended lateral field.
-- Quantized pan points and bounded geometry enforce deterministic, repeatable measurement states for comparative listening workflows.
+![JavaScript](https://img.shields.io/badge/JavaScript-no_framework-F7DF1E?logo=javascript&logoColor=black)
+![Web Audio API](https://img.shields.io/badge/Web_Audio_API-stereo_FFT-4B2EFF)
+![Canvas 2D](https://img.shields.io/badge/Canvas-2D-E34F26?logo=html5&logoColor=white)
+![Tested with Playwright](https://img.shields.io/badge/tested_with-Playwright-2EAD33)
 
-## Blob Mode
+### [Try it live →](https://brcodes.github.io/audio-perception-vizualizer/)
 
-- Frequency-to-width mapping follows inverse-period behavior (1/f), with compression to keep low-frequency dominance perceptually meaningful but visually bounded.
-- Loudness-coupled blob spread uses a Stevens-style power law (amplitude^0.67) to approximate nonlinear human loudness growth.
-- Binaural spread augmentation uses a cosine-derived apparent-source-width model based on reduced interaural correlation at larger lateral angles.
-- Frequency-category grouping (sub-bass through brilliance) reflects standard psychoacoustic/engineering pitch regions for mix analysis.
-- Blob geometry remains bounded to preserve repeatable comparison states while still representing transient expansion and contraction.
+<a href="https://brcodes.github.io/audio-perception-vizualizer/"><img src="docs/readme/screenshot.jpg" alt="The visualizer playing a stereo mix: red bass arcs hang below the center line, and yellow to violet arcs rise above it, spread from left to right" width="100%"></a>
+
+</div>
+
+I'm a data scientist who builds for the web. Most visualizers move to music. I designed this one from scratch to be *read*: every arc is a frequency band, and its position, size, and color each stand for something you hear. Use it to study a mix, or just to watch a song you love.
+
+## Features
+
+**The science: how sound becomes shape**
+
+- **Left to right is where you hear it.** The ears place sounds partly by level differences between them. Each band sits left or right by its own left/right level difference, so a panned guitar visibly leaves the center.
+- **Color and direction are pitch.** Bands are spaced logarithmically from 20 Hz to 20 kHz, because we hear pitch in ratios (octaves), not in equal steps of Hz. Colors run from red lows to violet highs, in the order of visible light. Highs rise and lows hang.
+- **Height is level.** Arcs grow in decibels, a closer match to hearing than raw amplitude.
+- **Width is wavelength, tamed.** Low notes have longer waves, so their arcs are wider. A true 1000:1 range would never fit on screen, so a power of 1/5 compresses it to 4:1.
+- **Loud sounds swell.** Arcs widen with level by an exponent of 0.67, borrowed from Stevens' power law for loudness.
+- **Panned sounds can spread.** An optional binaural mode widens off-center arcs by up to 18%, following a cosine model of how wide a source seems.
+- **Motion has memory.** A roughly 0.2-second analysis window plus adjustable smoothing keeps movement fluid rather than jittery.
+
+**The experience**
+
+- **Frequency Organizer.** A color-keyed map groups the bands from sub-bass to brilliance. Hover for exact ranges, or click a group to show it alone.
+- **Six levels of detail.** Switch between 7, 15, 25, 49, 77, and 99 bands.
+- **Automatic fit.** The app scans each song before you play it and scales the arcs to fill the frame.
+- **Fine control.** Sliders, number fields, and +/− buttons stay in sync for line style, speed, arc size, and panning.
+- **The basics.** Load an MP3, play, pause (or press space), seek, and toggle the pan and dB axes.
+- **Private by design.** Your music is analyzed in the browser and never uploaded.
+
+## Use it yourself
+
+The app is plain HTML, CSS, and JavaScript, with no build step and no runtime dependencies. You need a modern browser and Python 3, or any other static file server.
+
+```bash
+git clone https://github.com/brcodes/audio-perception-vizualizer.git
+cd audio-perception-vizualizer
+python3 -m http.server 4173   # open http://127.0.0.1:4173
+```
+
+**Run the tests** (needs Node.js 18 or later):
+
+```bash
+npm install
+npx playwright install chromium
+npm run test:smoke
+```
+
+**Find your way around:** `app.js` holds the audio analysis, the perceptual mappings, and the drawing code. The constants near the top, such as `WIDTH_COMPRESSION` and `COLOR_STOPS`, are the quickest way to try your own mappings. `index.html` and `styles.css` hold the interface, and `tests/smoke/` holds the browser tests.
+
+**Deploy:** serve the folder from any static host, such as GitHub Pages.
+
+---
+
+Copyright © B. Rogers 2026
